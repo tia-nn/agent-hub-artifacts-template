@@ -1,7 +1,10 @@
 # agent-hub-artifacts-template
 
-`agent-hub` の **軽量独立 PWA（`/apps/<app-slug>/`）** のソースコードを継続保守するためのテンプレートリポジトリです。
+[agent-hub](https://github.com/tia-nn/agent-hub) の **軽量独立 PWA（`/apps/<app-slug>/`）** のソースコードを継続保守するためのテンプレートリポジトリです。
 用途やロールごとに **Private リポジトリとして複製（Use this template）** し、複数の独立 PWA を `apps/<app-slug>/` 配下でまとめて管理・デプロイできます。
+
+- **親基盤リポジトリ**: [tia-nn/agent-hub](https://github.com/tia-nn/agent-hub)
+- **Artifacts 設計・API 仕様**: [docs/artifacts.md](https://github.com/tia-nn/agent-hub/blob/main/docs/artifacts.md) / [docs/api-patterns.md](https://github.com/tia-nn/agent-hub/blob/main/docs/api-patterns.md)
 
 ## ディレクトリ構成
 

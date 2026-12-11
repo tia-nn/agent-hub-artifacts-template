@@ -1,7 +1,7 @@
 # AGENTS.md — Artifacts リポジトリ運用規約
 
-本リポジトリは、`agent-hub` 基盤上で配信する **独立 Artifact PWA（`/apps/<app-slug>/`）** のソースコードを管理するためのリポジトリです。
-全体設計の正本は `agent-hub` リポジトリの `AGENTS.md` および `docs/artifacts.md` を参照してください。
+本リポジトリは、[agent-hub](https://github.com/tia-nn/agent-hub) 基盤上で配信する **独立 Artifact PWA（`/apps/<app-slug>/`）** のソースコードを管理するためのリポジトリです。
+全体設計の正本は `agent-hub` リポジトリの [AGENTS.md](https://github.com/tia-nn/agent-hub/blob/main/AGENTS.md) および [docs/artifacts.md](https://github.com/tia-nn/agent-hub/blob/main/docs/artifacts.md) を参照してください。
 
 ## 1. 機密・クレデンシャル保護（必須）
 
