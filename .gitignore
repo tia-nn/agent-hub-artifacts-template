@@ -1,0 +1,23 @@
+# OS / Editor
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+.vscode/
+.idea/
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Environment / Secrets（絶対にコミットしない）
+.env
+.env.*
+*.pem
+*.key
+
+# Build / Temp
+dist/
+*.zip

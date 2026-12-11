@@ -1,0 +1,25 @@
+{
+  "id": "/apps/sample-memo/",
+  "name": "サンプルメモ",
+  "short_name": "サンプルメモ",
+  "description": "agent-hub 独立 PWA のサンプル（App Records API 連携）",
+  "start_url": "/apps/sample-memo/",
+  "scope": "/apps/sample-memo/",
+  "display": "standalone",
+  "background_color": "#0f172a",
+  "theme_color": "#0f172a",
+  "icons": [
+    {
+      "src": "/apps/sample-memo/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/apps/sample-memo/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

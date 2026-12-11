@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0f172a">
+  <title>サンプルメモ</title>
+  <link rel="manifest" href="/apps/sample-memo/manifest.webmanifest">
+  <link rel="icon" type="image/png" href="/apps/sample-memo/icons/icon-192.png">
+  <link rel="stylesheet" href="/apps/sample-memo/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-brand">
+      <a class="back-link" href="/apps/hub/" aria-label="agent-hub 管理画面へ戻る">← Hub</a>
+      <h1>サンプルメモ</h1>
+    </div>
+    <div class="topbar-actions">
+      <button id="btn-refresh" class="btn btn-ghost" type="button" hidden>再読込</button>
+      <button id="btn-login" class="btn btn-primary" type="button" hidden>ログイン</button>
+      <button id="btn-logout" class="btn btn-ghost" type="button" hidden>ログアウト</button>
+    </div>
+  </header>
+
+  <div id="toast-banner" class="toast" role="status" aria-live="polite" hidden></div>
+
+  <main id="auth-gate" class="auth-gate" hidden>
+    <section class="card auth-card">
+      <h2>agent-hub アカウントでログイン</h2>
+      <p>Cognito（PKCE）で認証して、この PWA 専用のデータ（App Records API）を利用します。</p>
+      <button id="btn-gate-login" class="btn btn-primary" type="button">Cognito でログイン</button>
+    </section>
+  </main>
+
+  <main id="app-main" class="container" hidden>
+    <section class="card">
+      <h2>新規メモ</h2>
+      <form id="memo-form" class="memo-form">
+        <label class="field">
+          <span>タイトル</span>
+          <input id="memo-title" type="text" maxlength="120" placeholder="メモのタイトル" required>
+        </label>
+        <label class="field">
+          <span>本文</span>
+          <textarea id="memo-body" rows="4" maxlength="4000" placeholder="メモの内容を入力..." required></textarea>
+        </label>
+        <div class="form-actions">
+          <button id="btn-save" class="btn btn-primary" type="submit">保存</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="card">
+      <div class="section-head">
+        <h2>保存済みメモ</h2>
+        <span id="memo-count" class="count-badge">0 件</span>
+      </div>
+      <ul id="memo-list" class="memo-list" aria-live="polite"></ul>
+      <p id="empty-state" class="empty-state" hidden>まだメモがありません。上のフォームから保存してください。</p>
+    </section>
+  </main>
+
+  <script src="/shared/auth.js" defer></script>
+  <script src="/apps/sample-memo/app.js" defer></script>
+</body>
+</html>
