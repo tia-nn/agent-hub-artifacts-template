@@ -44,7 +44,8 @@ def _build_zip_bytes(source_dir: Path) -> bytes:
     buf = io.BytesIO()
     with zipfile.ZipFile(buf, "w", compression=zipfile.ZIP_DEFLATED) as zf:
         for file_path in sorted(source_dir.rglob("*")):
-            if not file_path.is_file():
+            # シンボリックリンクは誤同梱やディレクトリ外参照を防ぐため除外する
+            if file_path.is_symlink() or not file_path.is_file():
                 continue
             rel = file_path.relative_to(source_dir)
             if any(part.startswith(".") or part in _IGNORED_NAMES for part in rel.parts):
@@ -70,6 +71,11 @@ def _request(
     except urllib.error.HTTPError as exc:
         body = exc.read().decode("utf-8", errors="replace")
         return exc.code, body
+    except urllib.error.URLError as exc:
+        return 0, json.dumps(
+            {"error": {"code": "NETWORK_ERROR", "message": f"通信エラー: {exc.reason}"}},
+            ensure_ascii=False,
+        )
 
 
 def main() -> int:

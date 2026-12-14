@@ -123,9 +123,14 @@ def main() -> int:
     print("")
     print("次のステップ:")
     print(f"  1. {target_dir} 配下を実装・編集")
-    print(f"  2. デプロイ: python3 scripts/deploy_pwa_api.py {slug}")
-    print("  3. 管理画面 (/apps/hub/) または POST /agent/artifacts で以下を登録:")
-    print(f'     artifact_kind="pwa", app_slug="{slug}", role_scopes=["shared"] 等')
+    print(f"  2. 権限不足（403）時は POST /agent/permission-requests で '{slug}' の")
+    print("     deployable_apps / allowed_apps を申請し、/apps/hub/ の「権限」タブで承認")
+    print(f"  3. デプロイ: python3 scripts/deploy_pwa_api.py {slug}")
+    print("  4. 管理画面 (/apps/hub/) または POST /agent/artifacts で以下を登録:")
+    print(
+        f'     artifact_kind="pwa", app_slug="{slug}", '
+        'role_scopes=["shared"]（shared / secretary / uncensored から選択）'
+    )
     return 0
 
 
