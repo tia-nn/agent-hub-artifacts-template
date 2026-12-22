@@ -1,7 +1,7 @@
 # AGENTS.md — Artifacts リポジトリ運用規約
 
-本リポジトリは、[agent-hub](https://github.com/tia-nn/agent-hub) 基盤上で配信・閲覧する **独立 Artifact PWA（`apps/<app-slug>/`）** および **複数 Markdown＋画像の doc Artifact バンドル（`docs/<artifact-id>/`）** のソースコードを管理するためのリポジトリです。
-全体設計の正本は `agent-hub` リポジトリの [AGENTS.md](https://github.com/tia-nn/agent-hub/blob/main/AGENTS.md)、[docs/artifacts.md](https://github.com/tia-nn/agent-hub/blob/main/docs/artifacts.md)、および [docs/api-spec.md](https://github.com/tia-nn/agent-hub/blob/main/docs/api-spec.md) を参照してください。
+本リポジトリは、[agent-hub](https://github.com/tia-nn/agent-hub) 基盤上で配信・閲覧する **独立 Artifact PWA（`apps/<app-slug>/`）** および **複数 Markdown＋画像の doc Artifact バンドル（`docs/<artifact-id>/`）** と、各エージェントランタイムへ配布・同期する **エージェント向けスキル（`skills/<skill-name>/`）** のソースコードを管理するためのリポジトリです。
+全体設計の正本は `agent-hub` リポジトリの [AGENTS.md](https://github.com/tia-nn/agent-hub/blob/main/AGENTS.md)、[docs/artifacts.md](https://github.com/tia-nn/agent-hub/blob/main/docs/artifacts.md)、[docs/skills.md](https://github.com/tia-nn/agent-hub/blob/main/docs/skills.md)、および [docs/api-spec.md](https://github.com/tia-nn/agent-hub/blob/main/docs/api-spec.md) を参照してください。
 
 ## 1. データ分類と機密保護（必須）
 
@@ -37,7 +37,13 @@
 - 最低 1 件の `.md` が必須。最大 **100 ファイル**・展開後合計 **4MiB**・パス 256 文字以内（ドット始まり・`..` 禁止、日本語パス可）。
 - 認可は親 Artifact の `role_scopes` で判定されるため、`deployable_apps` の個別承認は不要。
 
-## 4. 作業フロー
+## 4. スキルの要件（`skills/<skill-name>/`）
+
+- スキルはスキル別ディレクトリ `skills/<skill-name>/SKILL.md` で管理し、先頭 frontmatter の `name` / `description` を正本とする。`<skill-name>` は小文字英数字とハイフンのみで、frontmatter の `name` と一致させる。詳細は [`skills/README.md`](./skills/README.md) を参照。
+- 本リポジトリのロール可視性に合わないスキルは置かない。ロールが異なるスキルはリポジトリ自体を分ける。`uncensored` は OpenClaw ローカル専用、`local` は GitHub 配置禁止、`credential` はスキルに書かず参照方法のみを書く。
+- スキルはエージェントへの実行指示のため、変更は diff をレビューしてから取り込む。配布先（各ランタイムのスキル配置先）の写しを直接編集せず、正本を直して再配布する。Meta Muse 向けの `skill.yaml` は取り込み時に frontmatter から生成される派生物であり、本リポジトリには置かない。
+
+## 5. 作業フロー
 
 ### 独立 PWA
 1. 新規アプリ追加: `python3 scripts/new_app.py --slug <app-slug> --title "<表示名>"`
@@ -50,3 +56,7 @@
 1. `docs/<artifact-id>/` 配下に `.md` と画像を配置。
 2. 確認: `python3 scripts/deploy_doc_bundle.py <artifact-id> --dry-run`
 3. デプロイ: 初回は `--create --title "<タイトル>" --role shared` 付き、更新時は `python3 scripts/deploy_doc_bundle.py <artifact-id>` を実行。
+
+### エージェント向けスキル
+1. `skills/<skill-name>/SKILL.md`（および必要な `scripts/` 等）を編集し、`git diff` で内容と機密混入がないことを確認。
+2. 対象ランタイムへ配布・同期する（Meta Muse は `sync_skills.py import --dry-run` → `import` → `check`、Antigravity は symlink。手順詳細は [`skills/README.md`](./skills/README.md) を参照）。
