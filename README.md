@@ -1,10 +1,11 @@
 # agent-hub-artifacts-template
 
-[agent-hub](https://github.com/tia-nn/agent-hub) の **軽量独立 PWA（`/apps/<app-slug>/`）** および **複数 Markdown＋画像の doc Artifact バンドル（`/apps/_docs/<id>/`）** のソースコードを継続保守するためのテンプレートリポジトリです。
-用途やロールごとに **Private リポジトリとして複製（Use this template）** し、複数の独立 PWA やドキュメント一式をまとめて管理・デプロイできます。
+[agent-hub](https://github.com/tia-nn/agent-hub) の **軽量独立 PWA（`/apps/<app-slug>/`）**、**複数 Markdown＋画像の doc Artifact バンドル（`/apps/_docs/<id>/`）**、および **エージェント向けスキル（`skills/<skill-name>/`）** のソースコードを継続保守するためのテンプレートリポジトリです。
+用途やロールごとに **Private リポジトリとして複製（Use this template）** し、複数の独立 PWA やドキュメント一式、スキルをまとめて管理・デプロイできます。
 
 - **親基盤リポジトリ**: [tia-nn/agent-hub](https://github.com/tia-nn/agent-hub)
 - **Artifacts 設計**: [docs/artifacts.md](https://github.com/tia-nn/agent-hub/blob/main/docs/artifacts.md)
+- **スキル共有設計**: [docs/skills.md](https://github.com/tia-nn/agent-hub/blob/main/docs/skills.md)
 - **REST API 仕様・呼び出し例**: [docs/api-spec.md](https://github.com/tia-nn/agent-hub/blob/main/docs/api-spec.md) / [docs/api-patterns.md](https://github.com/tia-nn/agent-hub/blob/main/docs/api-patterns.md)
 - **AWS インフラ構成・認証保護**: [docs/infrastructure.md](https://github.com/tia-nn/agent-hub/blob/main/docs/infrastructure.md)
 
@@ -26,6 +27,8 @@
 ├── docs/
 │   └── sample-doc/           # 複数 Markdown + 画像の doc Artifact バンドル用サンプル
 │       └── README.md
+├── skills/
+│   └── README.md             # スキル別ディレクトリ構成・分類・配布の規約（実体は複製先 Private リポジトリで管理）
 └── scripts/
     ├── new_app.py            # apps/<slug>/ に新規 PWA 雛形を生成する CLI
     ├── deploy_pwa_api.py     # AWS ログイン不要の PWA バンドル API デプロイ CLI
@@ -99,6 +102,12 @@ python3 scripts/deploy_doc_bundle.py sample-doc
 python3 scripts/deploy_doc_bundle.py sample-doc --list
 python3 scripts/deploy_doc_bundle.py sample-doc --delete
 ```
+
+### 4. エージェント向けスキルを管理する（`skills/<skill-name>/`）
+
+複製先の Private リポジトリでは、ロール可視性に合うスキルを `skills/<skill-name>/SKILL.md` としてスキル別ディレクトリで管理できます。
+構成・命名・分類・各ランタイムへの配布方法は [`skills/README.md`](./skills/README.md) を参照してください。
+テンプレート自体にはスキルの実体を入れません（`public` な共通スキルは agent-hub 本体の `.agents/skills/` が正本です）。
 
 ## 含まれているサンプル PWA（`apps/sample-memo`）
 
